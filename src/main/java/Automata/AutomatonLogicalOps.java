@@ -175,12 +175,12 @@ public class AutomatonLogicalOps {
      */
     public static Automaton rightQuotient(Automaton A, Automaton B, boolean skipSubsetCheck) {
         long timeBefore = System.currentTimeMillis();
-        logMessage("right quotient: " + A.fa.getQ() + " state A with " + B.fa.getQ() + " state A");
+        logMessage("right quotient: " + A.fa.getQ() + " state automaton with " + B.fa.getQ() + " state automaton");
 
         if (!skipSubsetCheck) {
             // check whether the alphabet of B is a subset of the alphabet of self. If not, throw an error.
             if (!RichAlphabet.isSubsetA(B.richAlphabet, A.richAlphabet)) {
-                throw new WalnutException("Second A's alphabet must be a subset of the first A's alphabet for right quotient.");
+                throw new WalnutException("Second automaton's alphabet must be a subset of the first automaton's alphabet for right quotient.");
             }
         }
 
@@ -238,11 +238,11 @@ public class AutomatonLogicalOps {
 
     public static Automaton leftQuotient(Automaton A, Automaton B) {
         long timeBefore = System.currentTimeMillis();
-        logMessage("left quotient: " + A.fa.getQ() + " state A with " + B.fa.getQ() + " state A");
+        logMessage("left quotient: " + A.fa.getQ() + " state automaton with " + B.fa.getQ() + " state automaton");
 
         // check whether the alphabet of self is a subset of the alphabet of B. If not, throw an error.
         if (!RichAlphabet.isSubsetA(A.richAlphabet, B.richAlphabet)) {
-            throw new WalnutException("First A's alphabet must be a subset of the second A's alphabet for left quotient.");
+            throw new WalnutException("First automaton's alphabet must be a subset of the second automaton's alphabet for left quotient.");
         }
 
         Automaton M1 = reverseAndCanonize(A);
@@ -377,7 +377,7 @@ public class AutomatonLogicalOps {
     private static Automaton removeLeadingZerosHelper(Automaton A, int n) {
         if (n >= A.richAlphabet.getA().size() || n < 0) {
             throw new WalnutException("Cannot remove leading zeros for the "
-                    + (n + 1) + "-th input when A only has " + A.richAlphabet.getA().size() + " inputs.");
+                    + (n + 1) + "-th input when the automaton only has " + A.richAlphabet.getA().size() + " inputs.");
         }
 
         if (A.getNS().get(n) == null) {
@@ -573,7 +573,7 @@ public class AutomatonLogicalOps {
 
         long timeBefore = System.currentTimeMillis();
         logMessage(CONVERTING + ": " + lsdUnderscore + base + " to " +
-            lsdUnderscore + expected +
+            lsdUnderscore + root +
             ", " + A.fa.getQ() + " states"
         );
 
@@ -650,7 +650,7 @@ public class AutomatonLogicalOps {
         setAutomatonAlphabet(A, root);
 
         logMessage(CONVERTED + ": " + lsdUnderscore + base +
-            " to " + lsdUnderscore + expected +
+            " to " + lsdUnderscore + root +
             ", " + A.fa.getQ() + " states - " + (System.currentTimeMillis() - timeBefore) + "ms"
         );
     }

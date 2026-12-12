@@ -44,8 +44,8 @@ public class UtilityMethods {
     }
 
     /**
-     * Checks if a string is neg_\\d+, then return the number but negative.
-     * Otherwise, returns 0.
+     * Checks if a string is neg_\\d+ (a negative base such as neg_2), then returns the magnitude of the base,
+     * e.g. 2 for neg_2. Otherwise, returns 0.
      */
     public static int parseNegNumber(String s) {
         if (!PATTERN_NEG_NUMBER.matcher(s).matches()) {
