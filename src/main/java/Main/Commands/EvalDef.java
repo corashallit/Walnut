@@ -87,6 +87,10 @@ public class EvalDef {
       return new TestCase("", List.of(), "", Logging.getDetailedLog(), List.of());
     }
 
+    if (!(c.result instanceof AutomatonExpression)) {
+      // e.g. eval "5"; or eval "n+1";
+      throw new WalnutException("The final result of the evaluation is not of type automaton or word");
+    }
     Automaton M = c.result.M;
     if (M.fa.isTRUE_FALSE_AUTOMATON()) {
       System.out.println("____\n" + M.fa.trueFalseString().toUpperCase());
