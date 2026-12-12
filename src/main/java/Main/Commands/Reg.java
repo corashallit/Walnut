@@ -35,7 +35,7 @@ public class Reg {
     R.determineAlphabetSize();
     R.setNS(NS);
 
-    R.writeAutomata(regex, Session.getWriteAddressForAutomataLibrary(), regName, false);
+    R.writeAutomata(baseexp, Session.getWriteAddressForAutomataLibrary(), regName, false);
     return new TestCase(R);
   }
 
