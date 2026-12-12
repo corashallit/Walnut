@@ -431,7 +431,7 @@ public class Transducer extends Automaton {
         @Override
         public int hashCode() {
             // DO NOT use the string to hash. Only use the state and the iterates.
-            int result = this.state ^ (this.state >>> 32);
+            int result = Integer.hashCode(this.state);
             result = 31 * result + this.iterates.hashCode();
             return result;
         }

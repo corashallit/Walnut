@@ -25,6 +25,7 @@ import java.util.Map;
 import java.util.Stack;
 
 import Automata.*;
+import it.unimi.dsi.fastutil.ints.IntLinkedOpenHashSet;
 import Main.EvalComputations.Expressions.*;
 import Main.Logging;
 import Main.WalnutException;
@@ -178,7 +179,7 @@ public class ArithmeticOperator extends Operator {
             // OR over outputs o of (word = o & result of applying op to o), so that positions where a
             // partial word automaton is undefined are rejected (same as RelationalOperator).
             M = new Automaton(false);
-            for (int o : word.wordAutomaton.fa.getO()) {
+            for (int o : new IntLinkedOpenHashSet(word.wordAutomaton.fa.getO())) {
                 Automaton N = word.wordAutomaton.clone();
                 WordAutomaton.compareWordAutomaton(N, o, RelationalOperator.Ops.EQUAL);
                 Automaton C;

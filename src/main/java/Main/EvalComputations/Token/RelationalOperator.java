@@ -19,6 +19,7 @@
 package Main.EvalComputations.Token;
 
 import Automata.*;
+import it.unimi.dsi.fastutil.ints.IntLinkedOpenHashSet;
 import Main.EvalComputations.Expressions.*;
 import Main.Logging;
 import Main.WalnutException;
@@ -115,7 +116,7 @@ public class RelationalOperator extends Operator {
             }
 
             Automaton M = new Automaton(false);
-            for (int o : word.wordAutomaton.fa.getO()) {
+            for (int o : new IntLinkedOpenHashSet(word.wordAutomaton.fa.getO())) {
                 Automaton N = word.wordAutomaton.clone();
                 WordAutomaton.compareWordAutomaton(N, o, Ops.EQUAL);
                 Automaton C;
