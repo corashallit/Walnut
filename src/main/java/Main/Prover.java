@@ -125,9 +125,11 @@ public class Prover {
   static final int GROUP_COMBINE_NAME = 1, GROUP_COMBINE_AUTOMATA = 2;
 
   public static final String MORPHISM = "morphism";
-  static final String RE_FOR_morphism_CMD = RE_START + MORPHISM + RE_WORD_OF_CMD + "\\s+\"(\\d+\\s*\\-\\>\\s*(.)*(,\\d+\\s*\\-\\>\\s*(.)*)*)\"";
+  // The first symbol may be bracketed, e.g. "[10]->[11]"; ParseMethods.parseMorphism parses the mappings.
+  static final String RE_FOR_morphism_CMD =
+      RE_START + MORPHISM + RE_WORD_OF_CMD + "\\s+\"((?:\\d+|\\[[+\\-]?\\s*\\d+\\])\\s*->.*)\"";
   static final Pattern PAT_FOR_morphism_CMD = Pattern.compile(RE_FOR_morphism_CMD);
-  static int GROUP_MORPHISM_NAME = 1, GROUP_MORPHISM_DEFINITION;
+  static final int GROUP_MORPHISM_NAME = 1, GROUP_MORPHISM_DEFINITION = 2;
 
   public static final String PROMOTE = "promote";
   static final String RE_FOR_promote_CMD = RE_START + PROMOTE + RE_WORD_OF_CMD + RE_WORD_OF_CMD;

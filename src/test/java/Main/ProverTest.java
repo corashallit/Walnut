@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.BufferedReader;
 import java.io.StringReader;
+import java.util.regex.Matcher;
 
 public class ProverTest {
   @Test
@@ -25,6 +26,18 @@ public class ProverTest {
     Session.setPathsAndNamesIntegrationTests();
     Assertions.assertThrows(WalnutException.class, () -> Prover.testCommand("test diffbyone"));
     Assertions.assertTrue(Prover.testCommand("test diffbyone 1"));
+  }
+
+  @Test
+  void testMorphismCommandPattern() {
+    // The first symbol may be bracketed, as in the morphism help text.
+    for (String definition : new String[]{"0->01,1->0", "[10]->[11]", "[-1]->0[-1]", "[10]->[10]1,1->0"}) {
+      Matcher m = Prover.PAT_FOR_morphism_CMD.matcher("morphism h \"" + definition + "\"");
+      Assertions.assertTrue(m.find(), definition);
+      Assertions.assertEquals(definition, m.group(Prover.GROUP_MORPHISM_DEFINITION));
+      Assertions.assertEquals("h", m.group(Prover.GROUP_MORPHISM_NAME));
+    }
+    Assertions.assertFalse(Prover.PAT_FOR_morphism_CMD.matcher("morphism h \"a->01\"").find());
   }
 
   @Test
