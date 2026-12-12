@@ -1,4 +1,4 @@
-The "convert" command allows to convert the number system of an Automaton or a Word Automaton with one input from a base of k^i to /k^j, where k, i and j are positive integers with k >= 2. Note that this allows for conversions from msd to lsd, lsd to msd and vice versa, and lsd to lsd. The "convert" command uses the following syntax:
+The "convert" command allows to convert the number system of an Automaton or a Word Automaton with one input from a base of k^i to k^j, where k, i and j are positive integers with k >= 2. Note that this allows for conversions from msd to lsd, lsd to msd and vice versa, and lsd to lsd. The "convert" command uses the following syntax:
 
 	convert <new> <numberSystem> <old>
 

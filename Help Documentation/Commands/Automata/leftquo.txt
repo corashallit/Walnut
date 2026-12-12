@@ -6,7 +6,7 @@ The syntax for the "leftquo" command is as follows:
 
 Results saved in: Result/, Automata Library/.
 
-The alphabet of <old1> should be a subset of that of <old2>, and the <new> automaton will have the alphabet of <old2>. For example, to take the left quotient "res" of automata named "a1" and "a2" all saved in "Automata Library/", one uses the following command:
+The alphabet of <old1> should be a subset of that of <old2>, and the <new> automaton will have the alphabet of <old1>. For example, to take the left quotient "res" of automata named "a1" and "a2" all saved in "Automata Library/", one uses the following command:
 
 	leftquo res a1 a2
 
