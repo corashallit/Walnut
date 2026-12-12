@@ -184,9 +184,9 @@ public class ParseMethods {
                 if (imagePiece.charAt(0) == '[') {
                     imagePiece = imagePiece.substring(1, imagePiece.length() - 1);
                 }
-                image.add(Integer.parseInt(imagePiece));
+                image.add(UtilityMethods.parseInt(imagePiece));
             }
-            mapping.put(Integer.parseInt(input), image);
+            mapping.put(UtilityMethods.parseInt(input), image);
         }
         if (mapping.isEmpty()) {
             throw new WalnutException("Morphism has no valid mappings.");
