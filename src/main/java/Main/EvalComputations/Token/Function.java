@@ -69,7 +69,7 @@ public class Function extends Token {
         for (int i = 0; i < arity; i++) {
             expressions.add(temp.pop());
         }
-        stringValue += UtilityMethods.genericListString(expressions, ",") + "))";
+        stringValue += UtilityMethods.genericListString(expressions, ",") + ")";
         for (int i = 0; i < arity; i++) {
             Expression expression = expressions.get(i);
             if (expression instanceof VariableExpression ve) {

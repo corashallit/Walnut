@@ -130,7 +130,7 @@ public class RelationalOperator extends Operator {
             M = AutomatonLogicalOps.and(M, word.M);
             AutomatonQuantification.quantify(M, word.identifiersToQuantify);
             M = andThenQuantifyIfArithmetic(arithmetic, M);
-            S.push(new AutomatonExpression(word.toString(), M));
+            S.push(new AutomatonExpression(a + op + b, M));
         } else if ((a instanceof ArithmeticExpression || a instanceof VariableExpression)
                 && (b instanceof ArithmeticExpression || b instanceof VariableExpression)) {
             Automaton M = ns.comparison(a.identifier, b.identifier, opp);

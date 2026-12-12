@@ -33,7 +33,7 @@ computing fibmr(...)
   Minimizing: 26 states.
   Minimized:19 states - 0ms.
  fixed leading zeros:19 states - 0ms
-computed fibmr(i,n,(n+1)))
+computed fibmr(i,n,(n+1))
 computing n-1
 computed n-1
 computing fibmr(...)
@@ -55,8 +55,8 @@ computing fibmr(...)
   Minimizing: 15 states.
   Minimized:15 states - 0ms.
  fixed leading zeros:15 states - 0ms
-computed fibmr(i,(n-1),n))
-computing ~fibmr(i,(n-1),n))
+computed fibmr(i,(n-1),n)
+computing ~fibmr(i,(n-1),n)
  computing ~:15 states
   totalizing:15 states
   totalized:16 states - 0ms
@@ -77,15 +77,15 @@ computing ~fibmr(i,(n-1),n))
     Minimized:21 states - .
    computed &:21 states - 
  computed ~:21 states - 1ms
-computed ~fibmr(i,(n-1),n))
-~fibmr(i,(n-1),n)):21 states - 1ms
- computing fibmr(i,n,(n+1)))&~fibmr(i,(n-1),n))
+computed ~fibmr(i,(n-1),n)
+~fibmr(i,(n-1),n):21 states - 1ms
+ computing fibmr(i,n,(n+1))&~fibmr(i,(n-1),n)
   computing &:19 states - 21 states
    computing cross product:19 states - 21 states
    computed cross product:21 states - 0ms
    Minimizing: 21 states.
    Minimized:12 states - 0ms.
   computed &:12 states - 0ms
- computed fibmr(i,n,(n+1)))&~fibmr(i,(n-1),n))
- (fibmr(i,n,(n+1)))&~fibmr(i,(n-1),n))):12 states - 0ms
+ computed fibmr(i,n,(n+1))&~fibmr(i,(n-1),n)
+ (fibmr(i,n,(n+1))&~fibmr(i,(n-1),n)):12 states - 0ms
 Total computation time: 2ms.
