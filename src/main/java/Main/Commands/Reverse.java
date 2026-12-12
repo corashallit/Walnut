@@ -14,7 +14,7 @@ public class Reverse {
     } else {
       AutomatonLogicalOps.reverse(M, true);
     }
-    M.writeAutomata(s, ProverHelper.determineOutLibrary(isDFAO), newName, true);
+    M.writeAutomata(s, ProverHelper.determineOutLibrary(isDFAO), newName, isDFAO);
     return new TestCase(M);
   }
 }

@@ -36,7 +36,7 @@ public class Concat {
 
     C = concat(C, automataNames);
 
-    C.writeAutomata(s, Session.getWriteAddressForAutomataLibrary(), concatName, true);
+    C.writeAutomata(s, Session.getWriteAddressForAutomataLibrary(), concatName, false);
     return new TestCase(C);
   }
 

@@ -36,7 +36,7 @@ public class Union {
 
     C = unionOrIntersect(C, automataNames, Prover.UNION);
 
-    C.writeAutomata(s, Session.getWriteAddressForAutomataLibrary(), unionName, true);
+    C.writeAutomata(s, Session.getWriteAddressForAutomataLibrary(), unionName, false);
     return new TestCase(C);
   }
 

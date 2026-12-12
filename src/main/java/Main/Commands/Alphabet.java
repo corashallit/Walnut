@@ -27,7 +27,7 @@ public class Alphabet {
     // here, call the function to set the number system.
     M.setAlphabet(isDFAO, NS, alphabets);
 
-    M.writeAutomata(s, ProverHelper.determineOutLibrary(isDFAO), newName, false);
+    M.writeAutomata(s, ProverHelper.determineOutLibrary(isDFAO), newName, isDFAO);
     return new TestCase(M);
   }
 
