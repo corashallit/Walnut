@@ -55,6 +55,9 @@ public class Join {
       M.setLabel(label);
       subautomata.add(M);
     }
+    if (subautomata.isEmpty()) {
+      throw new WalnutException("Join requires at least one automaton as input.");
+    }
     Automaton N = subautomata.remove(0);
     N = join(N, new LinkedList<>(subautomata));
 
