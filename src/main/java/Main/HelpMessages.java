@@ -21,6 +21,7 @@ public class HelpMessages {
    * -> Searches all groups for "run.txt" (we assume only one match) and shows its contents
    * 4) help core run;
    * -> Shows the contents of "run.txt" in the "core" group
+   * Group names may contain spaces, e.g. "help Morphisms And Word Automata image;"
    */
   public static void helpCommand(String fullCommandLine) {
     try {
@@ -33,33 +34,26 @@ public class HelpMessages {
         return;
       }
 
+      // If it's a known group, list all commands in that group.
+      // Group names may contain spaces, e.g. "Morphisms And Word Automata".
+      String allTokens = String.join(" ", tokens);
+      if (isGroup(helpRoot, allTokens)) {
+        listCommandsInGroup(helpRoot, allTokens);
+        return;
+      }
+
       if (tokens.length == 1) {
-        // Could either be a group or a single command (search in all groups)
-
-        String maybeGroupOrCommand = tokens[0];
-
-        if (isGroup(helpRoot, maybeGroupOrCommand)) {
-          // If it's a known group, list all commands in that group
-          listCommandsInGroup(helpRoot, maybeGroupOrCommand);
-        } else {
-          // Otherwise, assume it's a command name. We search all subdirectories
-          // for maybeGroupOrCommand + ".txt"
-          showCommandHelpAcrossAllGroups(helpRoot, maybeGroupOrCommand);
-        }
+        // Otherwise, assume it's a command name. We search all subdirectories
+        // for tokens[0] + ".txt"
+        showCommandHelpAcrossAllGroups(helpRoot, tokens[0]);
         return;
       }
 
-      if (tokens.length == 2) {
-        // "help <group> <command>" -> only look in that group
-        String group = tokens[0];
-        String command = tokens[1];
-        String groupPath = helpRoot + File.separator + group + File.separator;
-        showCommandHelp(groupPath, command);
-        return;
-      }
-
-      // If you wanted to support deeper nesting, you'd extend this further.
-      System.out.println("Too many arguments. Usage: help [group] [command];");
+      // "help <group> <command>" -> only look in that group
+      String group = String.join(" ", Arrays.copyOf(tokens, tokens.length - 1));
+      String command = tokens[tokens.length - 1];
+      String groupPath = helpRoot + File.separator + group + File.separator;
+      showCommandHelp(groupPath, command);
     } catch (IOException e) {
       Logging.printTruncatedStackTrace(e);
       throw WalnutException.errorCommand("help");
