@@ -60,6 +60,18 @@ public class AutomatonReaderTest {
   }
 
   @Test
+  void testStateNumbering() {
+    // state declared twice
+    Assertions.assertThrows(WalnutException.class, () ->
+        AutomatonReader.readAutomaton(A,
+            Session.getAddressForUnitTestResources() + "bogusDuplicateState.txt"));
+    // states 0 and 2, but no state 1
+    Assertions.assertThrows(WalnutException.class, () ->
+        AutomatonReader.readAutomaton(new Automaton(),
+            Session.getAddressForUnitTestResources() + "bogusMissingState.txt"));
+  }
+
+  @Test
   void testInvalidSyntax() {
     // invalid syntax
     Assertions.assertThrows(WalnutException.class, () ->

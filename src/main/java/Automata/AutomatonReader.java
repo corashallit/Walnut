@@ -52,6 +52,10 @@ public class AutomatonReader {
                 }
 
                 if (ParseMethods.parseStateDeclaration(line, pair)) {
+                    if (output.containsKey(pair[0])) {
+                        throw new WalnutException("State " + pair[0] + " is declared more than once: line " +
+                            lineNumber + " of file " + address);
+                    }
                     Q++;
                     if (currentState == INVALID_STATE) {
                         q0 = pair[0];
@@ -82,6 +86,7 @@ public class AutomatonReader {
             }
 
             validateDeclaredStates(setOfDestinationStates, output, address);
+            validateContiguousStates(Q, output, address);
 
             A.fa.setFieldsFromFile(Q, q0, output, transitions);
 
@@ -200,6 +205,15 @@ public class AutomatonReader {
         }
     }
 
+    static void validateContiguousStates(int Q, Map<Integer, ?> declaredStates, String address) {
+        for (int q = 0; q < Q; q++) {
+            if (!declaredStates.containsKey(q)) {
+                throw new WalnutException("States must be numbered 0 to " + (Q - 1) + ", but state " + q +
+                    " is not declared in file: " + address);
+            }
+        }
+    }
+
     public static void readTransducer(Transducer transducer, String address) {
         File f = new File(address);
 
@@ -235,6 +249,10 @@ public class AutomatonReader {
                 }
 
                 if (ParseMethods.parseTransducerStateDeclaration(line, singleton)) {
+                    if (stateOutput.containsKey(singleton[0])) {
+                        throw new WalnutException("State " + singleton[0] + " is declared more than once: line " +
+                            lineNumber + " of file " + address);
+                    }
                     Q++;
                     if (currentState == INVALID_STATE) {
                         q0 = singleton[0];
@@ -268,6 +286,7 @@ public class AutomatonReader {
             }
 
             validateDeclaredStates(setOfDestinationStates, stateOutput, address);
+            validateContiguousStates(Q, stateOutput, address);
 
             transducer.fa.setFieldsFromFile(Q, q0, stateOutput, stateTransition);
             for (int q = 0; q < Q; q++) {
