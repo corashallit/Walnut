@@ -128,7 +128,7 @@ public class Session {
         getWriteAddressForWordsLibrary())) {
       if (s.isEmpty()) { continue; }
       File f = new File(s);
-      if (!f.isDirectory() && !f.mkdir()) {
+      if (!f.isDirectory() && !f.mkdirs()) {
         throw new WalnutException("Couldn't create directory:" + s);
       }
     }
