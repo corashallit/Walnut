@@ -274,8 +274,8 @@ public class Prover {
 
       Options:
         --global-session    Use the old (Walnut 6 and earlier) global session behavior.
-        --session-dir PATH  Use PATH instead of an auto-generated Session directory.
-        --home-dir PATH     Use PATH instead of the current working directory.
+        --session-dir=PATH  Use PATH instead of an auto-generated Session directory.
+        --home-dir=PATH     Use PATH instead of the current working directory.
         --help              Show this help message and exit.
       """;
 
