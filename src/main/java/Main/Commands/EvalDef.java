@@ -159,7 +159,10 @@ public class EvalDef {
           Logging.indent();
         }
       } catch (RuntimeException e) {
-        Logging.printTruncatedStackTrace(e);
+        if (!(e instanceof WalnutException)) {
+          // a WalnutException's message is printed by the caller; don't print it twice
+          Logging.printTruncatedStackTrace(e);
+        }
         String message = e.getMessage();
         message += System.lineSeparator() + "\t: char at " + t.getPositionInPredicate();
         throw new WalnutException(message);
