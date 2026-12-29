@@ -2,9 +2,11 @@ package Automata.FA;
 
 import Automata.Automaton;
 import Main.*;
+import it.unimi.dsi.fastutil.Hash;
+import it.unimi.dsi.fastutil.HashCommon;
 import it.unimi.dsi.fastutil.ints.*;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
 
 import java.util.*;
 
@@ -154,11 +156,33 @@ public class DeterminizationStrategies {
     Logging.logMessage(message + ": " + fa.getQ() + " states - " + (timeAfter - timeBefore) + "ms");
   }
 
+  // Set.hashCode() sums the state numbers. For subsets of 0..29 that
+  // gives just 436 possible values, even for millions of distinct sets.
+  // Mix each number before summing so the hash is still order independent.
+  // Keep ordinary set equality, including across different IntSet classes.
+  static final Hash.Strategy<IntSet> SUBSET_HASH = new Hash.Strategy<>() {
+    @Override
+    public int hashCode(IntSet set) {
+      int hash = 0;
+      if (set != null) {
+        for (IntIterator it = set.iterator(); it.hasNext();) {
+          hash += HashCommon.murmurHash3(it.nextInt() + 1);
+        }
+      }
+      return hash;
+    }
+
+    @Override
+    public boolean equals(IntSet a, IntSet b) {
+      return Objects.equals(a, b);
+    }
+  };
+
   private static void SC(FA fa, IntSet initialState) {
     long timeBefore = System.currentTimeMillis();
 
     int stateCount = 0, currentState = 0;
-    Object2IntMap<IntSet> metastateToId = new Object2IntOpenHashMap<>();
+    Object2IntMap<IntSet> metastateToId = new Object2IntOpenCustomHashMap<>(SUBSET_HASH);
     metastateToId.defaultReturnValue(MISSING_ELT);
     List<IntSet> metastateList = new ArrayList<>();
     metastateList.add(initialState);
